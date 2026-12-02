@@ -1,0 +1,11 @@
+DOMINIO=Inmobiliaria
+SLUG=inmobiliaria
+BD=inmobiliaria
+USUARIO=inmobiliaria_app
+CLAVE=8b6385b81fd49cc01239bb2e
+PUERTO=8541
+PUERTO_REG=9541
+ROL_RESPALDO=respaldo_inmobiliaria
+LOG_SIZE=10m
+LOG_FILES=3
+INICIO=1796235011
