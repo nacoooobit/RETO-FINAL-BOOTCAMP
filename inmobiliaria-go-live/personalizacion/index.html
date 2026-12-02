@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inmobiliaria — Portafolio Comercial</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-tint: #f0fdfa;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .icon-sm { width: 15px; height: 15px; }
+    .icon-lg { width: 22px; height: 22px; }
+
+    /* Barra de navegación */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .env-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .35rem .8rem;
+      border-radius: 999px;
+      background: var(--accent-tint);
+      color: var(--accent-dark);
+      border: 1px solid #ccfbf1;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Encabezado y métricas */
+    .hero { padding: 2rem 0 1.25rem; }
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .hero-head h2 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .hero-head p { margin: .3rem 0 0; color: var(--ink-soft); font-size: .92rem; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .metric-info span {
+      display: block;
+      font-size: .78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+    }
+    .metric-info strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: .25rem;
+      letter-spacing: -0.02em;
+    }
+    .metric-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--ink-soft);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Panel de registro */
+    .composer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+    }
+    .composer-head {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: 1rem;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1.2fr 1.2fr 1fr auto;
+      gap: .65rem;
+    }
+    @media (max-width: 900px) { .form-row { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+
+    input, select {
+      width: 100%;
+      height: 40px;
+      padding: 0 .8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .88rem;
+      color: var(--ink);
+      background: var(--surface);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .btn-primary {
+      height: 40px;
+      padding: 0 1.1rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      transition: background .15s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    /* Controles de búsqueda y filtro */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+    }
+    .search-box .icon {
+      position: absolute;
+      left: .75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-box input { padding-left: 2.25rem; }
+
+    .tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: .42rem .9rem;
+      border-radius: 7px;
+      font-size: .83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Cuadrícula de inmuebles */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+      padding-bottom: 3.5rem;
+    }
+    .prop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .prop-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .9rem;
+    }
+    .type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: #f1f5f9;
+      padding: .25rem .65rem;
+      border-radius: 6px;
+    }
+    .status-pill {
+      font-size: .74rem;
+      font-weight: 600;
+      padding: .22rem .65rem;
+      border-radius: 999px;
+      text-transform: capitalize;
+    }
+    .status-disponible { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .status-reservado { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+
+    .prop-title {
+      margin: 0 0 .45rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .prop-meta {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      color: var(--muted);
+      font-size: .86rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: .95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .price-label {
+      display: block;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+    }
+    .price-value {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .date-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 3rem 1rem;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>Inmobiliaria</h1>
+          <span>Plataforma de Gestión de Activos</span>
+        </div>
+      </div>
+      <div class="env-badge">
+        <span class="dot"></span>
+        <span id="ver">Cargando versión</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-head">
+        <div>
+          <h2>Catálogo de Propiedades</h2>
+          <p>Inventario activo sincronizado con PostgreSQL en producción</p>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-info">
+            <span>Total inmuebles</span>
+            <strong id="kpi-total">0</strong>
+          </div>
+          <div class="metric-icon">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-info">
+            <span>Disponibles</span>
+            <strong id="kpi-disp">0</strong>
+          </div>
+          <div class="metric-icon">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-info">
+            <span>Valoración portafolio</span>
+            <strong id="kpi-valor">$ 0</strong>
+          </div>
+          <div class="metric-icon">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="composer-head">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Registrar nueva propiedad</span>
+        </div>
+        <form class="form-row" id="form">
+          <input id="titulo" placeholder="Título del inmueble" required />
+          <select id="tipo">
+            <option>Apartamento</option>
+            <option>Casa</option>
+            <option>Local</option>
+            <option>Oficina</option>
+            <option>Apartaestudio</option>
+          </select>
+          <input id="ciudad" placeholder="Ciudad" required />
+          <input id="precio" type="number" min="1" placeholder="Precio (COP)" required />
+          <select id="estado">
+            <option value="disponible">Disponible</option>
+            <option value="reservado">Reservado</option>
+          </select>
+          <button class="btn-primary" type="submit">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>Guardar</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="buscar" type="search" placeholder="Filtrar por nombre, ciudad o tipo..." />
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-filtro="todos">Todos</button>
+          <button class="tab" data-filtro="disponible">Disponibles</button>
+          <button class="tab" data-filtro="reservado">Reservados</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="lista"></section>
+  </div>
+
+  <script>
+    const fmt = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+    let propiedades = [];
+    let filtroEstado = 'todos';
+
+    function render() {
+      const q = document.getElementById('buscar').value.toLowerCase().trim();
+      const filtradas = propiedades.filter(p => {
+        const okEstado = filtroEstado === 'todos' || p.estado === filtroEstado;
+        const okTexto = !q || p.titulo.toLowerCase().includes(q) || p.ciudad.toLowerCase().includes(q) || p.tipo.toLowerCase().includes(q);
+        return okEstado && okTexto;
+      });
+
+      document.getElementById('kpi-total').textContent = propiedades.length;
+      document.getElementById('kpi-disp').textContent = propiedades.filter(p => p.estado === 'disponible').length;
+      const suma = propiedades.reduce((acc, p) => acc + Number(p.precio || 0), 0);
+      document.getElementById('kpi-valor').textContent = fmt.format(suma);
+
+      const cont = document.getElementById('lista');
+      if (!filtradas.length) {
+        cont.innerHTML = '<div class="empty-state">No hay propiedades que coincidan con el filtro seleccionado.</div>';
+        return;
+      }
+
+      cont.innerHTML = filtradas.map(p => `
+        <article class="prop-card">
+          <div>
+            <div class="card-header">
+              <span class="type-pill">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                ${p.tipo}
+              </span>
+              <span class="status-pill status-${p.estado}">${p.estado}</span>
+            </div>
+            <h3 class="prop-title">${p.titulo}</h3>
+            <div class="prop-meta">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>${p.ciudad}</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div>
+              <span class="price-label">Valor comercial</span>
+              <span class="price-value">${fmt.format(p.precio)}</span>
+            </div>
+            <span class="date-tag">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              ${p.fecha_registro || ''}
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function cargar() {
+      const [v, props] = await Promise.all([
+        fetch('/api/version').then(r => r.json()),
+        fetch('/api/propiedades').then(r => r.json())
+      ]);
+      document.getElementById('ver').textContent = 'Versión ' + v.version;
+      propiedades = props;
+      render();
+    }
+
+    document.getElementById('buscar').addEventListener('input', render);
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroEstado = btn.dataset.filtro;
+        render();
+      });
+    });
+
+    document.getElementById('form').onsubmit = async (e) => {
+      e.preventDefault();
+      await fetch('/api/propiedades', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          titulo: document.getElementById('titulo').value,
+          tipo: document.getElementById('tipo').value,
+          ciudad: document.getElementById('ciudad').value,
+          precio: Number(document.getElementById('precio').value),
+          estado: document.getElementById('estado').value
+        })
+      });
+      e.target.reset();
+      cargar();
+    };
+
+    cargar();
+  </script>
+</body>
+</html>
